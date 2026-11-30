@@ -1,0 +1,20 @@
+{
+ "month": "2026-11",
+ "decisions": 3,
+ "pending": 2,
+ "line_message": "▼11月の理事LINE 月次議事録\n11月に理事グループLINEでやりとりした内容を、議事録にまとめました。\n・決定事項：3件\n・確認・判断をお願いしたいこと：2件\n\nhttps://estkita1985kanri-png.github.io/est_kita/d-rijikai-x7k2m9/geppo/2026-11/\n（パスワードは理事限定ページと同じです）\n\nページ上部の「お願いしたいこと」だけ、お手すきの際にご確認ください。",
+ "line_tmpl": "▼11月の理事LINE 月次議事録\n11月に理事グループLINEでやりとりした内容を、議事録にまとめました。\n・決定事項：{DEC}件\n・確認・判断をお願いしたいこと：{ASK}件\n\nhttps://estkita1985kanri-png.github.io/est_kita/d-rijikai-x7k2m9/geppo/2026-11/\n（パスワードは理事限定ページと同じです）\n\n{TAIL}",
+ "tail_ask": "ページ上部の「お願いしたいこと」だけ、お手すきの際にご確認ください。",
+ "tail_none": "今月は確認をお願いする事項はありません。内容に誤りがあればお知らせください。",
+ "ids": {
+  "dec": [
+   "dec-98a3b77c",
+   "dec-a5dba8c0",
+   "dec-c3462d01"
+  ],
+  "ask": [
+   "ask-73928f1b",
+   "ask-52531bdb"
+  ]
+ }
+}
