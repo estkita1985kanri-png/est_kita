@@ -490,43 +490,83 @@
     --c-shuzen:#7d5c14; --c-kouhou:#5c3a7a; --c-kumiai:#8a5410; --c-mirai:#6b6560;
     --ease-out-expo:cubic-bezier(.16,1,.3,1);
   }
-  .alog .act-kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin:0 auto 44px;}
-  .alog .act-kpi{background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px 18px; text-align:center; box-shadow:var(--shadow-sm);}
-  .alog .act-kpi .n{font-size:clamp(26px,3vw,34px); font-weight:800; color:var(--roof-deep); line-height:1.15;}
-  .alog .act-kpi .n small{font-size:16px; font-weight:800; margin-left:2px;}
-  .alog .act-kpi .l{font-size:13.5px; color:var(--muted); font-weight:700; margin-top:8px; line-height:1.6;}
-  @media(max-width:860px){.alog .act-kpis{grid-template-columns:repeat(2,1fr);}}
-  @media(max-width:480px){.alog .act-kpis{grid-template-columns:1fr; gap:12px;}}
+  /* ---- この一年のまとめ（押せる帯） ---- */
+  .alog .act-band{display:grid; grid-template-columns:repeat(4,1fr); background:var(--roof-deep);
+    border-radius:18px; padding:10px; margin:0 auto 30px; box-shadow:0 10px 30px rgba(35,95,68,.22);}
+  /* 3段のグリッド：数字・見出し・「くわしく」の高さが4つでそろう */
+  .alog .kpi-btn{display:grid; grid-template-rows:auto 1fr auto; justify-items:center; align-items:center;
+    position:relative; min-height:112px; padding:14px 10px; cursor:pointer; color:#fff; font-family:inherit;
+    background:transparent; border:0; border-radius:12px;
+    transition:background .22s ease, transform .22s var(--ease-out-expo);}
+  /* 仕切り線は端が丸まらないよう、まっすぐな線を重ねて描く */
+  .alog .kpi-btn::before{content:""; position:absolute; left:0; top:14px; bottom:14px;
+    width:1px; background:rgba(255,255,255,.26);}
+  .alog .kpi-btn:first-child::before{display:none;}
+  .alog .kpi-btn:hover{background:rgba(255,255,255,.13);}
+  .alog .kpi-btn:active{transform:scale(.97);}
+  .alog .kpi-btn:focus-visible{outline:3px solid #fff; outline-offset:-3px;}
+  .alog .kpi-btn .n{font-size:clamp(28px,4vw,38px); font-weight:800; line-height:1.1;}
+  .alog .kpi-btn .n small{font-size:16px; font-weight:800; margin-left:2px;}
+  .alog .kpi-btn .l{font-size:13.5px; font-weight:700; line-height:1.5; margin-top:3px; text-align:center;}
+  .alog .kpi-btn .l em{font-style:normal; font-size:12.5px; opacity:.88;}
+  .alog .kpi-btn .more{font-size:12.5px; font-weight:800; margin-top:6px; padding:2px 10px;
+    border-radius:999px; background:rgba(255,255,255,.2); border:1px solid rgba(255,255,255,.45);}
+  @media(max-width:700px){
+    .alog .act-band{grid-template-columns:repeat(2,1fr); gap:6px 0; padding:8px;}
+    .alog .kpi-btn:nth-child(3)::before{display:none;}
+    .alog .kpi-btn{min-height:104px;}
+  }
+  @media(max-width:360px){.alog .act-band{grid-template-columns:1fr;} .alog .kpi-btn::before{display:none;}}
 
-  .alog .cal-hint{text-align:center; font-size:14.5px; color:var(--muted); margin-bottom:20px;}
+  /* ---- 月のタイル（案A・色で強弱） ---- */
+  .alog .cal-hint{text-align:center; font-size:15px; color:var(--muted); margin-bottom:20px; line-height:1.75;}
+  .alog .cal-hint b{color:var(--brick-deep);}
   .alog .cal{display:none; grid-template-columns:repeat(4,1fr); gap:14px;}
   .has-js .alog .cal{display:grid;}
   .alog .cal-cell{
     background:#fff; border:1px solid var(--line); border-radius:16px;
-    padding:20px 14px 18px; text-align:center; cursor:pointer;
-    box-shadow:var(--shadow-sm); font-family:inherit; color:inherit;
+    padding:16px 13px 15px; text-align:center; cursor:pointer; min-height:122px;
+    box-shadow:var(--shadow-sm); font-family:inherit; color:inherit; position:relative;
     transition:transform .25s var(--ease-out-expo), box-shadow .25s ease, border-color .25s ease;
-    position:relative;
   }
   .alog .cal-cell:hover{transform:translateY(-5px); box-shadow:var(--shadow); border-color:var(--brick-soft);}
   .alog .cal-cell:active{transform:translateY(-2px) scale(.985);}
   .alog .cal-cell:focus-visible{outline:3px solid var(--roof); outline-offset:2px;}
-  .alog .cal-cell .mn{font-size:25px; font-weight:800; line-height:1.1;}
-  .alog .cal-cell .cnt{font-size:13.5px; color:var(--muted); font-weight:700; margin-top:7px;}
-  .alog .cal-cell .dots{display:flex; gap:5px; justify-content:center; margin-top:11px; min-height:8px;}
-  .alog .cal-cell .dot{width:8px; height:8px; border-radius:50%;}
-  .alog .cal-cell .star{position:absolute; top:10px; right:12px; font-size:13px; color:var(--roof); line-height:1;}
-  .alog .cal-cell.future{border-style:dashed;}
-  .alog .cal-cell.future .cnt{color:var(--brick);}
-  .alog .cal-cell.empty{background:transparent; border-style:dashed; opacity:.5; cursor:default; box-shadow:none;}
+  .alog .cal-cell > .mn{font-size:25px; font-weight:800; line-height:1.1;}
+  .alog .cal-cell > .cnt{font-size:14px; color:var(--muted); font-weight:700; margin-top:5px;}
+  .alog .cal-cell > .topic{font-size:13.5px; font-weight:700; line-height:1.55; margin-top:7px; color:var(--muted);}
+  .alog .cal-cell > .tagwrap{margin-bottom:5px; line-height:1;}
+  .alog .cal-cell .tg{display:inline-block; font-size:12px; font-weight:800; border-radius:999px;
+    padding:2px 9px; line-height:1.6; letter-spacing:.02em; white-space:nowrap; margin:0 2px 2px 0;}
+  .alog .cal-cell .tg-now{background:var(--roof); color:#fff;}
+  .alog .cal-cell .tg-big{background:var(--brick); color:#fff;}
+  /* 大きな動きの月＝濃いれんが色 */
+  .alog .cal-cell.lv3{background:var(--brick-deep); border-color:var(--brick-deep); color:#fff;
+    box-shadow:0 8px 26px rgba(143,63,32,.30);}
+  .alog .cal-cell.lv3 > .cnt{color:rgba(255,255,255,.92);}
+  .alog .cal-cell.lv3 > .topic{color:rgba(255,255,255,.95); font-weight:800;}
+  .alog .cal-cell.lv3 .tg-big{background:rgba(255,255,255,.26); color:#fff; border:1px solid rgba(255,255,255,.6);}
+  /* 活動が1件の月＝控えめ */
+  .alog .cal-cell.lv1{background:var(--tint); box-shadow:none;}
+  .alog .cal-cell.lv1 > .mn{color:var(--muted);}
+  /* 今の月 */
+  .alog .cal-cell.now{border:3px solid var(--roof); padding:14px 11px 13px;}
+  .alog .cal-cell.lv3.now{border-color:#fff;}
+  /* まだ活動のない月 */
+  .alog .cal-cell.empty{background:transparent; border-style:dashed; opacity:.55; cursor:default; box-shadow:none;}
   .alog .cal-cell.empty:hover{transform:none; box-shadow:none; border-color:var(--line);}
-  .alog .cal-cell.empty .mn{color:var(--muted); font-weight:700;}
+  .alog .cal-cell.empty > .mn{color:var(--muted); font-weight:700;}
   @media(max-width:860px){.alog .cal{grid-template-columns:repeat(3,1fr);}}
-  @media(max-width:520px){.alog .cal{grid-template-columns:repeat(2,1fr); gap:11px;} .alog .cal-cell{padding:16px 10px 14px;} .alog .cal-cell .mn{font-size:21px;}}
+  @media(max-width:520px){.alog .cal{grid-template-columns:repeat(2,1fr); gap:11px;}
+    .alog .cal-cell{padding:14px 10px 13px; min-height:116px;} .alog .cal-cell > .mn{font-size:22px;}
+    .alog .cal-cell .tg{font-size:11.5px; padding:2px 7px;}}
 
-  .alog .legend-al{display:flex; flex-wrap:wrap; gap:8px 18px; justify-content:center; margin-top:26px; font-size:13.5px; color:var(--muted);}
-  .alog .legend-al span{display:inline-flex; align-items:center; gap:6px;}
-  .alog .legend-al i{width:9px; height:9px; border-radius:50%; display:inline-block;}
+  /* ---- 年の切りかえ ---- */
+  .alog .yrs{display:none; gap:8px; justify-content:center; margin-bottom:16px;}
+  .has-js .alog .yrs.on{display:flex;}
+  .alog .yrs button{min-height:46px; padding:6px 20px; border-radius:999px; border:2px solid var(--line);
+    background:#fff; font:inherit; font-size:16px; font-weight:800; cursor:pointer; color:var(--ink);}
+  .alog .yrs button[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:#fff;}
 
   /* モーダル（半透明ガラス＋ぬるっと起動） */
   .al-mdl{
@@ -573,6 +613,7 @@
   .al-mdl .mdl-btn:disabled{opacity:.25; cursor:default;}
   .al-mdl .mdl-close{font-size:25px;}
   .al-mdl .mdl-body{overflow-y:auto; padding:22px 24px 28px; -webkit-overflow-scrolling:touch;}
+  .al-mdl .mdl-note{font-size:14.5px; line-height:1.8; color:var(--ink); background:rgba(255,255,255,.65); border:1px solid rgba(236,227,216,.9); border-radius:12px; padding:11px 14px; margin-bottom:14px;}
 
   /* 活動カード（セクション内・モーダル内で共通） */
   .alog .item, .al-mdl .item{position:relative; background:#fff; border:1px solid var(--line); border-radius:15px;
@@ -598,7 +639,7 @@
   .alog .item .amt.cyc, .al-mdl .item .amt.cyc{color:var(--brick-deep); background:rgba(181,83,46,.10);}
 
   .al-mdl .item{background:rgba(255,255,255,.88); border-color:rgba(236,227,216,.9); box-shadow:0 4px 16px rgba(60,40,25,.06);}
-  .al-mdl .item.milestone{background:linear-gradient(180deg,rgba(47,125,91,.10),rgba(255,255,255,.9));}
+  .al-mdl .item.milestone{background:#fff;}
   .al-mdl .item.plan{background:rgba(255,255,255,.42);}
   .al-mdl .item{animation:alItemIn .55s var(--ease-out-expo) both; animation-delay:calc(var(--i,0) * 45ms);}
   @keyframes alItemIn{from{opacity:0; transform:translateY(14px) scale(.985);} to{opacity:1; transform:none;}}
@@ -766,176 +807,207 @@
       <p>「何をしている組合なのか」が見えるよう、この一年の取り組みを月ごとに記録しています。</p>
     </div>
 
-    <div class="act-kpis reveal">
-      <div class="act-kpi"><div class="n">8<small>回</small></div><div class="l">年間の点検・清掃<br>（法定点検を含む）</div></div>
-      <div class="act-kpi"><div class="n">6<small>件</small></div><div class="l">実施した<br>修繕・工事</div></div>
-      <div class="act-kpi"><div class="n">4<small>回</small></div><div class="l">組合員アンケート<br>（意見・状況の確認）</div></div>
-      <div class="act-kpi"><div class="n">4<small>回</small></div><div class="l">臨時総会の開催<br>（うち3回は書面決議）</div></div>
-    </div>
+      <div class="act-band reveal" role="group" aria-label="この一年の活動のまとめ">
+        <button type="button" class="kpi-btn" data-kpi="tenken" aria-label="年間の点検・清掃（法定点検を含む）の8回を開く">
+          <span class="n" data-n="tenken">8<small>回</small></span>
+          <span class="l">年間の点検・清掃<br><em>（法定点検を含む）</em></span>
+          <span class="more">くわしく ›</span>
+        </button>
+        <button type="button" class="kpi-btn" data-kpi="shuzen" aria-label="実施した修繕・工事の6件を開く">
+          <span class="n" data-n="shuzen">6<small>件</small></span>
+          <span class="l">実施した修繕・工事</span>
+          <span class="more">くわしく ›</span>
+        </button>
+        <button type="button" class="kpi-btn" data-kpi="anke" aria-label="組合員アンケート（意見・状況の確認）の4回を開く">
+          <span class="n" data-n="anke">4<small>回</small></span>
+          <span class="l">組合員アンケート<br><em>（意見・状況の確認）</em></span>
+          <span class="more">くわしく ›</span>
+        </button>
+        <button type="button" class="kpi-btn" data-kpi="soukai" aria-label="臨時総会の開催の4回を開く">
+          <span class="n" data-n="soukai">4<small>回</small></span>
+          <span class="l">臨時総会の開催</span>
+          <span class="more">くわしく ›</span>
+        </button>
+      </div>
 
-    <p class="cal-hint">▼ 月をクリックすると、その月の活動が開きます</p>
+    <p class="cal-hint">▼ <b>上の数字</b>や<b>月</b>を押すと、その中身が開きます。<br><b>色の濃い月</b>は大きな動きがあった月、<b>色の薄い月</b>は活動が1件の月です。</p>
+    <div class="yrs" id="alYrs"></div>
     <div class="cal" id="alCal"></div>
-
-    <div class="legend-al">
-      <span><i style="background:var(--c-taisei)"></i>体制づくり</span>
-      <span><i style="background:var(--c-kaikei)"></i>会計・コスト</span>
-      <span><i style="background:var(--c-tenken)"></i>点検・清掃</span>
-      <span><i style="background:var(--c-shuzen)"></i>修繕・工事</span>
-      <span><i style="background:var(--c-kouhou)"></i>情報発信</span>
-      <span><i style="background:var(--c-kumiai)"></i>組合員の声</span>
-      <span><i style="background:var(--c-mirai)"></i>将来への備え</span>
-    </div>
 
     <!-- 月別データ（JS無効時はそのまま一覧表示される） -->
     <div id="alSrc">
 
-      <div class="mdata" data-m="1月">
+      <div class="mdata" data-y="2026" data-m="1月" data-hito="受水槽の清掃">
         <div class="mh">1月</div>
-        <div class="item" data-c="tenken">
+        <div class="item" data-c="tenken" data-kpi="tenken">
           <span class="bdg b-tenken">点検・清掃</span>
           <h4>受水槽の清掃を実施</h4>
           <p>飲料水の安全を守るため、年1回の貯水槽清掃を実施しました。</p>
         </div>
+
       </div>
 
-      <div class="mdata" data-m="2月">
+      <div class="mdata" data-y="2026" data-m="2月" data-hito="給水設備の点検">
         <div class="mh">2月</div>
-        <div class="item" data-c="tenken">
+        <div class="item" data-c="tenken" data-kpi="tenken">
           <span class="bdg b-tenken">点検・清掃</span>
           <h4>給水設備点検（第1回）</h4>
           <p>ポンプ・高架水槽などの給水設備を点検。年3回の周期で継続しています。</p>
         </div>
+
       </div>
 
-      <div class="mdata" data-m="3月">
+      <div class="mdata" data-y="2026" data-m="3月" data-hito="点検と小修繕">
         <div class="mh">3月</div>
-        <div class="item" data-c="tenken">
+        <div class="item" data-c="tenken" data-kpi="tenken">
           <span class="bdg b-tenken">点検・清掃</span>
           <h4>消防用設備点検（第1回・法定点検）</h4>
           <p>消防法に基づく年2回の点検のうち第1回を実施しました。</p>
         </div>
-        <div class="item" data-c="tenken">
+
+        <div class="item" data-c="tenken" data-kpi="tenken">
           <span class="bdg b-tenken">点検・清掃</span>
           <h4>雑排水管の高圧洗浄</h4>
           <p>配管のつまりや悪臭を防ぐため、年1回の排水管清掃を実施しました。</p>
         </div>
-        <div class="item" data-c="shuzen">
+
+        <div class="item" data-c="shuzen" data-kpi="shuzen">
           <span class="bdg b-shuzen">修繕・工事</span>
           <h4>窓ガラスの熱割れを張替え</h4>
           <p>経年による熱割れを確認し、速やかに張替え対応を行いました。</p>
           <span class="amt">51,000円</span>
         </div>
+
       </div>
 
-      <div class="mdata" data-m="4月">
+      <div class="mdata" data-y="2026" data-m="4月" data-hito="管理体制の見直しを決議" data-big="1">
         <div class="mh">4月</div>
-        <div class="item milestone" data-c="taisei">
+        <div class="item milestone" data-c="taisei" data-kpi="soukai">
           <span class="bdg b-taisei">体制づくり</span>
           <h4>臨時総会を開催し、管理体制の見直しを決議</h4>
-          <p>組合員が集まる現地開催で、これからの管理のあり方について話し合い、決議しました。自主管理へ進む出発点となった総会です。</p>
+          <p>組合員が集まる現地開催で、2つの議案を決議しました。管理規約の改正（全17項目）と、第41期の予算案です。予算案では、管理費の計算を面積割から戸数均等割（月8,500円／戸）に改め、全戸で値上げなしとしました。出席15戸／19戸（委任を含む）、両議案とも賛成15・反対0です。自主管理へ進む出発点となった総会です。</p>
           <span class="amt">現地開催</span>
+          <span class="amt cyc">出席 15／19戸</span>
         </div>
-        <div class="item" data-c="shuzen">
+
+        <div class="item" data-c="shuzen" data-kpi="shuzen">
           <span class="bdg b-shuzen">修繕・工事</span>
           <h4>パイプスペース内の漏水補修・給水部品の取替</h4>
           <p>共用部の配管スペースで漏水を発見。バルブのパッキン交換と給水部品の取替を実施しました。</p>
           <span class="amt">38,500円</span>
         </div>
+
       </div>
 
-      <div class="mdata" data-m="5月">
+      <div class="mdata" data-y="2026" data-m="5月" data-hito="自主管理の準備を本格化">
         <div class="mh">5月</div>
-        <div class="item" data-c="tenken">
+        <div class="item" data-c="tenken" data-kpi="tenken">
           <span class="bdg b-tenken">点検・清掃</span>
           <h4>共用部分等の外観点検</h4>
           <p>外壁・共用廊下などの状態を目視で確認する年1回の点検を実施しました。</p>
         </div>
-        <div class="item" data-c="shuzen">
+
+        <div class="item" data-c="shuzen" data-kpi="shuzen anke">
           <span class="bdg b-shuzen">修繕・工事</span>
           <h4>大型樹木（かしの木）の伐採</h4>
           <p>越境と台風時の倒木リスクに備え伐採。事前に組合員アンケートを実施し、賛成多数を確認したうえで実施しました。</p>
           <span class="amt">85,000円</span>
         </div>
+
         <div class="item" data-c="taisei">
           <span class="bdg b-taisei">体制づくり</span>
           <h4>自主管理へ向けた準備を本格化</h4>
           <p>清掃・収納代行・各設備業者との直接契約の準備、口座体制の設計などを進めました。</p>
         </div>
+
       </div>
 
-      <div class="mdata" data-m="6月">
+      <div class="mdata" data-y="2026" data-m="6月" data-hito="自主管理スタート" data-big="1">
         <div class="mh">6月</div>
         <div class="item milestone" data-c="taisei">
           <span class="bdg b-taisei">体制づくり</span>
           <h4>🎉 分離発注による自主管理をスタート（6月1日）</h4>
           <p>管理会社への一括委託を終了し、清掃・設備点検・植栽などを各専門業者へ直接発注する体制へ移行しました。</p>
         </div>
+
         <div class="item" data-c="taisei">
           <span class="bdg b-taisei">体制づくり</span>
           <h4>週2回の定期清掃を開始</h4>
           <p>専門の清掃事業者と直接契約し、共用部の美観を維持しています。</p>
         </div>
+
         <div class="item" data-c="taisei">
           <span class="bdg b-taisei">体制づくり</span>
           <h4>運用マニュアル・年間業務カレンダー・業者連絡先を整備</h4>
           <p>「担当者が代わっても回る自主管理」を目指し、業務を書面化・見える化しました。</p>
         </div>
+
         <div class="item" data-c="taisei">
           <span class="bdg b-taisei">体制づくり</span>
           <h4>共用部の鍵を全数照合し、鍵管理システムを構築</h4>
           <p>鍵の実物をすべて照合したうえで台帳を整備。貸出・返却をフォームで記録する仕組みを導入しました。</p>
         </div>
+
         <div class="item" data-c="kaikei">
           <span class="bdg b-kaikei">会計・コスト</span>
           <h4>組合口座をネット銀行・地元信用金庫へ切替</h4>
           <p>振込手数料などの金融コストを削減し、あわせて預金を複数の金融機関へ分散しました。</p>
         </div>
+
         <div class="item" data-c="kaikei">
           <span class="bdg b-kaikei">会計・コスト</span>
           <h4>入出金の通知を役員全員へ自動共有</h4>
           <p>口座の入出金の通知が、理事・監事・顧問税理士へ自動で届く仕組みにしました。日々のお金の動きを特定の一人だけが把握する状態をなくしています。</p>
         </div>
-        <div class="item" data-c="shuzen">
+
+        <div class="item" data-c="shuzen" data-kpi="shuzen">
           <span class="bdg b-shuzen">修繕・工事</span>
           <h4>屋上高架水槽の配線を補修</h4>
           <p>警報線の断線を修理し、水位異常を正しく検知できる状態に復旧しました。</p>
           <span class="amt">33,000円</span>
         </div>
+
         <div class="item milestone" data-c="kouhou">
           <span class="bdg b-kouhou">情報発信</span>
           <h4>公式ホームページを開設・正式公開</h4>
           <p>管理組合の考え方・会計状況・暮らしの情報を、どなたでもご覧いただける形で公開しました。</p>
         </div>
+
         <div class="item" data-c="kouhou">
           <span class="bdg b-kouhou">情報発信</span>
           <h4>公式LINEを整備（メニュー・自動応答）</h4>
           <p>組合員がよく使う項目をメニュー化し、よくある質問に自動で応答する仕組みを導入しました。</p>
         </div>
+
         <div class="item" data-c="kouhou">
           <span class="bdg b-kouhou">情報発信</span>
           <h4>管理規約をオンラインで閲覧できるように</h4>
           <p>組合員がいつでも規約を確認できるよう、保護をかけたうえでオンライン公開しました。</p>
         </div>
+
         <div class="item" data-c="taisei">
           <span class="bdg b-taisei">体制づくり</span>
           <h4>防犯ステッカーを作成・掲示</h4>
           <p>伊丹警察署の確認を受けたデザインで作成し、エントランス・ゴミ置き場へ掲示しました。</p>
         </div>
-        <div class="item" data-c="kumiai">
+
+        <div class="item" data-c="kumiai" data-kpi="anke">
           <span class="bdg b-kumiai">組合員の声</span>
           <h4>管理体制の満足度アンケートを実施</h4>
           <p>管理会社へ委託していた体制を組合員がどう評価していたか。自主管理へ移る節目に、その時点の評価を記録として残すために実施しました。コスト・サービス品質・透明性の3つの軸で匿名アンケートを行い、結果は全戸へ報告。<strong>以後も毎年実施し、組合員の目線で運営を見直し続けます。</strong></p>
           <span class="amt">回答率 67%</span>
           <span class="amt cyc">以後 毎年実施</span>
         </div>
+
         <div class="item" data-c="taisei">
           <span class="bdg b-taisei">体制づくり</span>
           <h4>不動産取引の調査窓口を組合内に設置</h4>
           <p>これまで管理会社が担っていた重要事項調査の受付を内製化。オンライン申込で受け付けています。</p>
         </div>
+
       </div>
 
-      <div class="mdata" data-m="7月">
+      <div class="mdata" data-y="2026" data-m="7月" data-hito="はじめての理事会">
         <div class="mh">7月</div>
         <div class="item milestone" data-c="taisei">
           <span class="bdg b-taisei">体制づくり</span>
@@ -944,71 +1016,84 @@
           <span class="amt">Zoom開催</span>
           <span class="amt cyc">所要 約1時間</span>
         </div>
+
         <div class="item" data-c="kaikei">
           <span class="bdg b-kaikei">会計・コスト</span>
           <h4>会計方針を確定（四半期ごとの報告体制へ）</h4>
           <p>顧問税理士と連携し、四半期ごとに収支を締めて役員が確認する体制を整えました。</p>
         </div>
+
         <div class="item" data-c="taisei">
           <span class="bdg b-taisei">体制づくり</span>
           <h4>火災保険に役員対応費用の補償を追加</h4>
           <p>自主管理では役員の責任が増すため、役員を守る補償を保険に追加しました。</p>
         </div>
-        <div class="item" data-c="tenken">
+
+        <div class="item" data-c="tenken" data-kpi="tenken">
           <span class="bdg b-tenken">点検・清掃</span>
           <h4>給水設備点検（第2回）</h4>
           <p>4か月ごとの周期で給水設備を点検しました。</p>
         </div>
+
       </div>
 
-      <div class="mdata" data-m="8月">
+      <div class="mdata" data-y="2026" data-m="8月" data-hito="会計月報の公開を開始">
         <div class="mh">8月</div>
-        <div class="item" data-c="taisei">
+        <div class="item" data-c="taisei" data-kpi="soukai">
           <span class="bdg b-taisei">体制づくり</span>
-          <h4>臨時総会を書面決議で開催</h4>
-          <p>組合員が来場せずに議決権を行使できる書面決議の形で開催しました。予定を合わせにくい方も参加でき、必要な決定を機動的に行えます。</p>
+          <h4>臨時総会（書面決議）で、旧管理会社との訴訟について可決（8月9日）</h4>
+          <p>トランクルーム使用料をめぐる件で、旧管理会社に対する訴訟を起こすことを決議しました。出席12戸／19戸（委任を含む）、賛成12・反対0です。その後、11月20日に和解が成立し、解決しています。</p>
           <span class="amt">書面決議</span>
+          <span class="amt cyc">出席 12／19戸</span>
         </div>
+
         <div class="item milestone" data-c="kouhou">
           <span class="bdg b-kouhou">情報発信</span>
           <h4>月次の「会計月報」の公開を開始</h4>
           <p>毎月の収支と残高をウェブで公開し、組合員へ配信を開始。掲示板にも掲示しています。</p>
         </div>
+
         <div class="item" data-c="kouhou">
           <span class="bdg b-kouhou">情報発信</span>
           <h4>ごみの出し方の案内を掲示</h4>
           <p>分別を間違えやすいものに絞り、市の公式情報で確認したうえで案内を作成・掲示しました。</p>
         </div>
-        <div class="item" data-c="kumiai">
+
+        <div class="item" data-c="kumiai" data-kpi="anke">
           <span class="bdg b-kumiai">組合員の声</span>
           <h4>バリアフリーに関するアンケートを実施</h4>
           <p>階段手すりの設置をはじめ、住まいの使いやすさについて広くご意見をうかがい、結果を組合員へ公開しました。</p>
         </div>
+
         <div class="item" data-c="mirai">
           <span class="bdg b-mirai">将来への備え</span>
           <h4>排水管の内視鏡調査を発注</h4>
           <p>築年数を踏まえ、共用排水管の内部状態をカメラで確認する調査を決定しました。</p>
           <span class="amt">44,000円</span>
         </div>
+
         <div class="item" data-c="mirai">
           <span class="bdg b-mirai">将来への備え</span>
           <h4>長期修繕計画の作り直しに着手</h4>
           <p>現行計画は策定から8年が経過。物価上昇を反映した計画へ見直すため、専門家への相談を開始しました。</p>
         </div>
+
         <div class="item" data-c="shuzen">
           <span class="bdg b-shuzen">修繕・工事</span>
           <h4>階段手すりの設置に向け3社で見積り比較</h4>
           <p>居住者から寄せられた声を受け、両側手すりの設置を検討。複数社を比較しました。</p>
         </div>
+
       </div>
 
-      <div class="mdata" data-m="9月">
+      <div class="mdata" data-y="2026" data-m="9月" data-hito="臨時総会で2議案を可決">
         <div class="mh">9月</div>
-        <div class="item" data-c="tenken">
+        <div class="item" data-c="tenken" data-kpi="tenken">
           <span class="bdg b-tenken">点検・清掃</span>
           <h4>消防用設備点検（第2回・法定点検）</h4>
           <p>自主管理へ移行してから初めて、消防設備の専門会社と直接契約して実施しました。点検の結果は9月26日付で消防署へ届出が完了しています（3年に1回の法定報告）。</p>
         </div>
+
         <div class="item" data-c="mirai">
           <span class="bdg b-mirai">将来への備え</span>
           <h4>共用排水管（竪管）のカメラ調査を実施</h4>
@@ -1016,45 +1101,52 @@
           <span class="amt">44,000円</span>
           <span class="amt cyc">総合判定 B</span>
         </div>
+
         <div class="item milestone" data-c="taisei">
           <span class="bdg b-taisei">体制づくり</span>
           <h4>第41期 第2回 理事会を開催（オンライン・役員全員出席）</h4>
           <p>顧問税理士も出席し、6〜8月の会計報告と各案件の進捗を確認しました。理事会はオンラインで開催し、役員が集まりやすい形にしています。</p>
           <span class="amt">オンライン開催</span>
         </div>
+
         <div class="item" data-c="mirai">
           <span class="bdg b-mirai">将来への備え</span>
           <h4>修繕積立金の一部を「すまい・る債」で運用することを決定</h4>
           <p>物価の上昇に備え、当面使わない修繕積立金のうち1口50万円を「すまい・る債」（住宅金融支援機構が発行する、マンション管理組合向けの債券）で運用します。9月に申込書類を発送し、2027年2月の発行予定です。</p>
           <span class="amt">1口 50万円</span>
         </div>
+
         <div class="item" data-c="mirai">
           <span class="bdg b-mirai">将来への備え</span>
           <h4>長期修繕計画の作成先を3者で比較</h4>
           <p>マンション管理士・一級建築士ほか3者と面談し、作成の範囲・費用・期間を同じ条件で比べました。</p>
         </div>
-        <div class="item milestone" data-c="taisei">
+
+        <div class="item milestone" data-c="taisei" data-kpi="soukai">
           <span class="bdg b-taisei">体制づくり</span>
           <h4>臨時総会（書面決議）を開催し、2議案を可決</h4>
           <p>階段手すりの設置費用と、長期修繕計画の作成費を修繕積立金から支出することについて、書面で決議しました。出席13戸／19戸（委任を含む）、両議案とも賛成13・反対0です。</p>
           <span class="amt">書面決議</span>
           <span class="amt cyc">出席 13／19戸</span>
         </div>
+
         <div class="item" data-c="kouhou">
           <span class="bdg b-kouhou">情報発信</span>
           <h4>臨時総会の議事録を全組合員へお届け</h4>
           <p>公開ページ・メール・紙の3つの方法で、それぞれのご希望の受け取り方に合わせてお届けしました。</p>
         </div>
+
       </div>
 
-      <div class="mdata" data-m="10月">
+      <div class="mdata" data-y="2026" data-m="10月" data-hito="手すり工事と長期修繕計画" data-big="1">
         <div class="mh">10月</div>
-        <div class="item milestone" data-c="shuzen">
+        <div class="item milestone" data-c="shuzen" data-kpi="shuzen">
           <span class="bdg b-shuzen">修繕・工事</span>
           <h4>階段手すりの両側設置工事が完了（10月6日）</h4>
           <p>どなたでも安全に階段を使えるよう、手すりを両側に設置しました。6か所すべてで取り付けを確認しています。</p>
           <span class="amt">300,000円</span>
         </div>
+
         <div class="item milestone" data-c="mirai">
           <span class="bdg b-mirai">将来への備え</span>
           <h4>長期修繕計画の作り直しに着手</h4>
@@ -1062,52 +1154,72 @@
           <span class="amt">着手金 154,000円</span>
           <span class="amt cyc">2027年2月 完成予定</span>
         </div>
+
         <div class="item" data-c="kumiai">
           <span class="bdg b-kumiai">組合員の声</span>
           <h4>駐輪場の自転車をスマホで登録（全台の持ち主を確認）</h4>
           <p>日曜ごとの登録会と各戸へのご案内により、約27台すべての持ち主が分かりました。ご協力ありがとうございました。</p>
           <span class="amt">登録 約27台</span>
         </div>
+
         <div class="item" data-c="kouhou">
           <span class="bdg b-kouhou">情報発信</span>
           <h4>会計月報に「預金残高との突き合わせ」を追加</h4>
           <p>帳簿の残高と実際の預金残高が一致していることを、毎月の月報で確かめていただけるようにしました。</p>
         </div>
+
       </div>
 
-      <div class="mdata" data-m="11月">
+      <div class="mdata" data-y="2026" data-m="11月" data-hito="水道メーターの交換を可決">
         <div class="mh">11月</div>
-        <div class="item" data-c="tenken">
+        <div class="item" data-c="tenken" data-kpi="tenken">
           <span class="bdg b-tenken">点検・清掃</span>
           <h4>給水設備点検（第3回）を実施（11月17日）</h4>
-          <p>年3回の点検周期の最終回です。ポンプ・水槽・照明とも異常はありませんでした。</p>
+          <p>年3回の点検周期の最終回です。ポンプ・水槽・照明とも異常はありませんでした。作業にともなう断水（14〜16時）は、11月9日と16日の公式LINE、および掲示板で事前にお知らせしました。</p>
         </div>
-        <div class="item" data-c="shuzen">
+
+        <div class="item" data-c="shuzen" data-kpi="shuzen">
           <span class="bdg b-shuzen">修繕・工事</span>
           <h4>配管スペースの水漏れに対応（止水栓の交換）</h4>
           <p>10月に見つかった共用部の水漏れについて、給水設備点検と同じ日に止水栓を交換しました。以後、漏れは止まっています。古い排水管の更新は、長期修繕計画の中で検討します。</p>
           <span class="amt">追加費用なし</span>
         </div>
-        <div class="item" data-c="kumiai">
+
+        <div class="item" data-c="kumiai" data-kpi="anke">
           <span class="bdg b-kumiai">組合員の声</span>
           <h4>保険の加入状況を確認（11月20日）</h4>
           <p>水漏れへの備えとして、2階以上にお住まいの方へ個人賠償責任保険、お部屋を貸している所有者の方へ施設賠償責任保険の加入状況をうかがいました。</p>
         </div>
+
+        <div class="item" data-c="kouhou">
+          <span class="bdg b-kouhou">情報発信</span>
+          <h4>会計月報を、公式LINEをお使いでない所有者の方へもメールでお届け</h4>
+          <p>費用をご負担いただいている所有者の方にも毎月の収支が届くよう、11月から毎月メールでお送りしています。</p>
+        </div>
+
         <div class="item" data-c="kaikei">
           <span class="bdg b-kaikei">会計・コスト</span>
           <h4>修繕積立金の預け先を2つの金融機関に分散</h4>
           <p>預金保険で守られるのは1つの金融機関につき1,000万円までのため、期末までに一部を別の金融機関へ移しました。見直しは年1回行います。</p>
         </div>
-        <div class="item milestone" data-c="taisei">
+
+        <div class="item milestone" data-c="taisei" data-kpi="soukai">
           <span class="bdg b-taisei">体制づくり</span>
           <h4>臨時総会（書面決議）で水道メーターの交換を可決（11月30日）</h4>
-          <p>各戸と共用の水道メーター20個の交換費用を、修繕積立金から支出することを決議しました。出席12戸／19戸（委任を含む）、賛成12・反対0です。工事は2027年1月下旬〜2月中旬の予定です。</p>
+          <p>各戸と共用の水道メーター20個の交換費用を、修繕積立金から支出することを決議しました。出席12戸／19戸（委任を含む）、賛成12・反対0です。工事は2027年1月下旬〜2月中旬の予定です。議事録は12月1日に全組合員へお届けしました。</p>
           <span class="amt">297,000円</span>
           <span class="amt cyc">書面決議</span>
         </div>
+
+        <div class="item" data-c="kouhou">
+          <span class="bdg b-kouhou">情報発信</span>
+          <h4>年末年始のごみ収集日と大掃除のご案内（11月28日）</h4>
+          <p>年末年始は市のごみ収集日が変わるため、公式LINEでお知らせし、掲示板にも掲示しました。あわせて、粗大ごみの予約の締め切り、廊下や階段に物を置かないこと、ベランダの排水口の掃除なども、この時期の注意としてお伝えしています。トーク画面のメニュー「ゴミ出し」も、1月9日までは年末年始の日程が出るようにしています。</p>
+        </div>
+
       </div>
 
-      <div class="mdata" data-m="12月">
+      <div class="mdata" data-y="2026" data-m="12月" data-hito="第41期の決算がまとまる" data-big="1">
         <div class="mh">12月</div>
         <div class="item milestone" data-c="taisei">
           <span class="bdg b-taisei">体制づくり</span>
@@ -1115,6 +1227,7 @@
           <p>顧問税理士も出席し、第41期の決算の報告を受けました。あわせて、管理規約の見直し（全28項目）を2027年3月の定期総会にお諮りすることを承認しました。</p>
           <span class="amt">オンライン開催</span>
         </div>
+
         <div class="item milestone" data-c="kaikei">
           <span class="bdg b-kaikei">会計・コスト</span>
           <h4>第41期の決算がまとまる（管理費・修繕積立金とも黒字）</h4>
@@ -1122,18 +1235,27 @@
           <span class="amt">管理費 ＋171,056円</span>
           <span class="amt cyc">積立金 ＋1,471,515円</span>
         </div>
+
         <div class="item" data-c="kouhou">
           <span class="bdg b-kouhou">情報発信</span>
           <h4>会計月報（11月号・確定値）を公開</h4>
           <p>毎月の収支と残高の公開を続けています。会計の締め月（2・5・8・11月）の号は、顧問税理士が確定した値でお届けしています。</p>
         </div>
+
         <div class="item" data-c="mirai">
           <span class="bdg b-mirai">将来への備え</span>
           <h4>2027年3月の定期総会に向けた準備を開始</h4>
           <p>管理規約の見直しをはじめ、議案の整理を進めています。開催日は決まりしだいお知らせします。</p>
         </div>
-      </div>
 
+        <div class="item" data-c="mirai">
+          <span class="bdg b-mirai">将来への備え</span>
+          <h4>すまい・る債の積立手続きを開始</h4>
+          <p>9月にお申し込みした「すまい・る債」について、住宅金融支援機構から積立手続きのご案内が届き、手続きを進めています。代金の払込みと債券の発行は、どちらも2027年2月の予定です。</p>
+          <span class="amt">1口 50万円</span>
+        </div>
+
+      </div>
     </div>
 
     <p class="note-c reveal" style="margin-top:32px;">
@@ -1771,108 +1893,156 @@
   if(!src) return;
   document.body.classList.add('has-js');
 
-  var MONTHS=[1,2,3,4,5,6,7,8,9,10,11,12];
-  var COLORS={taisei:'--c-taisei',kaikei:'--c-kaikei',tenken:'--c-tenken',
-              shuzen:'--c-shuzen',kouhou:'--c-kouhou',kumiai:'--c-kumiai',mirai:'--c-mirai'};
+  var MONTHS=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+  var KPI={tenken:{t:'年間の点検・清掃（法定点検を含む）',
+                   n:'建物を安全に保つため、計画的に実施しています。'},
+           shuzen:{t:'実施した修繕・工事',
+                   n:'共用部分の修繕・工事です。金額は管理組合全体の支出額です。'},
+           anke:{t:'組合員アンケート（意見・状況の確認）',
+                 n:'組合員の皆さまのご意見・ご状況をうかがったものです。'},
+           soukai:{t:'臨時総会の開催',
+                   n:'この一年で4回開きました。<strong>うち3回は書面決議</strong>（ご自宅から議決権を行使していただく形）です。'}};
+  var KPIS=['tenken','shuzen','anke','soukai'];
 
-  /* 月別データを収集（件数・ドットは中身から自動生成） */
-  var data={};
+  /* ---- 月別データ（年・件数・一言・大きな動きは #alSrc から自動で読む） ---- */
+  var all={}, data={}, order=[], kcount={}, kitems={};
   Array.prototype.forEach.call(src.querySelectorAll('.mdata'), function(b){
-    data[b.getAttribute('data-m')]={
-      el:b,
-      future:b.getAttribute('data-future')==='1',
-      items:b.querySelectorAll('.item'),
-      milestone:b.querySelector('.item.milestone')!==null
-    };
+    var y=b.getAttribute('data-y')||'2026';
+    (all[y]=all[y]||{})[b.getAttribute('data-m')]={el:b,
+      hito:b.getAttribute('data-hito')||'',
+      big:b.getAttribute('data-big')==='1',
+      items:b.querySelectorAll('.item')};
   });
+  var YEARS=Object.keys(all).sort();                 /* 古い順 */
+  var today=new Date(), NY=String(today.getFullYear()), NM=(today.getMonth()+1)+'月';
+  /* 今の年の記録がまだ1件もないうちは、いちばん新しい年を出す */
+  var YEAR=(YEARS.indexOf(NY)>=0)?NY:YEARS[YEARS.length-1];
 
-  var cal=document.getElementById('alCal');
-  var order=[];
-
-  MONTHS.forEach(function(m){
-    var key=m+'月', d=data[key];
-    if(!d){
-      var empty=document.createElement('div');
-      empty.className='cal-cell empty';
-      empty.innerHTML='<div class="mn">'+m+'月</div><div class="cnt">&mdash;</div><div class="dots"></div>';
-      cal.appendChild(empty);
-      return;
-    }
-    order.push(key);
-    var cats=[];
-    Array.prototype.forEach.call(d.items,function(i){
-      var c=i.getAttribute('data-c');
-      if(c && cats.indexOf(c)<0) cats.push(c);
+  var cal=document.getElementById('alCal'), yrs=document.getElementById('alYrs');
+  if(YEARS.length>1){
+    yrs.classList.add('on');
+    YEARS.slice().reverse().forEach(function(y){
+      var b=document.createElement('button');
+      b.type='button'; b.textContent=y+'年';
+      b.setAttribute('aria-pressed', String(y===YEAR));
+      b.addEventListener('click', function(){
+        YEAR=y;
+        Array.prototype.forEach.call(yrs.children, function(o){
+          o.setAttribute('aria-pressed', String(o.textContent===y+'年')); });
+        build();
+      });
+      yrs.appendChild(b);
     });
-    var dots=cats.map(function(c){
-      return '<span class="dot" style="background:var('+(COLORS[c]||'--c-mirai')+')"></span>';
-    }).join('');
-    var cell=document.createElement('button');
-    cell.type='button';
-    cell.className='cal-cell'+(d.future?' future':'');
-    cell.innerHTML=(d.milestone?'<span class="star">&#9733;</span>':'')
-      +'<div class="mn">'+m+'月</div>'
-      +'<div class="cnt">'+d.items.length+'件'+(d.future?'（予定）':'')+'</div>'
-      +'<div class="dots">'+dots+'</div>';
-    cell.setAttribute('aria-label', m+'月の活動 '+d.items.length+'件を開く');
-    cell.addEventListener('click', function(){ openM(key); });
-    cal.appendChild(cell);
-  });
+  }
 
+  function build(){
+    data=all[YEAR]||{}; order=[]; cal.innerHTML='';
+    /* 数字4つは data-kpi を数えて書き直す（手書きの数字を使わない） */
+    KPIS.forEach(function(k){ kcount[k]=0; kitems[k]=[]; });
+    MONTHS.forEach(function(m){
+      if(!data[m]) return;
+      Array.prototype.forEach.call(data[m].items, function(it){
+        var v=(it.getAttribute('data-kpi')||'').split(/\s+/);
+        KPIS.forEach(function(k){ if(v.indexOf(k)>=0){ kcount[k]++; kitems[k].push({m:m,el:it}); } });
+      });
+    });
+    KPIS.forEach(function(k){
+      var n=document.querySelector('.act-band .n[data-n="'+k+'"]');
+      if(n){ var u=n.querySelector('small'); n.firstChild.nodeValue=String(kcount[k]); if(u) n.appendChild(u); }
+    });
+    var eye=document.querySelector('#activity .micro');
+    if(eye) eye.textContent='Activity Log '+YEAR;
+    MONTHS.forEach(function(m){
+      var d=data[m];
+      if(!d){
+        var e=document.createElement('div');
+        e.className='cal-cell empty';
+        e.innerHTML='<div class="tagwrap"></div><div class="mn">'+m+'</div><div class="cnt">記録なし</div>';
+        cal.appendChild(e); return;
+      }
+      order.push(m);
+      var nw=(NY===YEAR && NM===m), n=d.items.length;
+      var lv=d.big?'lv3':(n<=1?'lv1':'lv2');
+      var tag=(nw?'<span class="tg tg-now">今月</span>':'')+(d.big?'<span class="tg tg-big">大きな動き</span>':'');
+      var b=document.createElement('button');
+      b.type='button'; b.className='cal-cell '+lv+(nw?' now':'');
+      b.setAttribute('aria-label', YEAR+'年'+m+'の活動 '+n+'件を開く');
+      b.innerHTML='<div class="tagwrap">'+tag+'</div><div class="mn">'+m+'</div>'+
+                  '<div class="cnt">'+n+'件</div><div class="topic">'+d.hito+'</div>';
+      b.addEventListener('click', function(){ last=b; openM(m); });
+      cal.appendChild(b);
+    });
+  }
+
+  /* ---- モーダル ---- */
   var mdl=document.getElementById('alMdl'),
       mbody=document.getElementById('alMdlBody'),
       mtitle=document.getElementById('alMdlTitle'),
       msub=document.getElementById('alMdlSub'),
       bPrev=document.getElementById('alPrev'),
       bNext=document.getElementById('alNext'),
-      bClose=document.getElementById('alClose');
-  var cur=null, lastFocus=null;
+      bClose=document.getElementById('alClose'),
+      cur=null, mode='m', last=null;
 
-  function openM(key){
-    var d=data[key]; if(!d) return;
-    cur=key;
-    mtitle.textContent=key;
-    msub.textContent='2026年'+(d.future?'（予定）':'')+' ・ '+d.items.length+'件';
-    mbody.innerHTML='';
-    var n=0;
-    Array.prototype.forEach.call(d.el.children,function(c){
-      if(c.className.indexOf('mh')>=0) return;
-      var node=c.cloneNode(true);
-      node.style.setProperty('--i', n++);
-      mbody.appendChild(node);
-    });
-    mbody.scrollTop=0;
-    var i=order.indexOf(key);
-    bPrev.disabled=(i<=0);
-    bNext.disabled=(i>=order.length-1);
-    if(!mdl.classList.contains('open')){
-      lastFocus=document.activeElement;
-      mdl.classList.add('open');
-      document.body.style.overflow='hidden';
+  function card(el, withMonth){
+    var c=el.cloneNode(true);
+    c.removeAttribute('data-kpi');
+    if(withMonth){
+      var s=document.createElement('span');
+      s.className='amt'; s.textContent=withMonth;
+      c.insertBefore(s, c.firstChild);
     }
+    return c;
+  }
+  function show(){
+    mdl.classList.add('open');
+    document.body.style.overflow='hidden';
     bClose.focus();
   }
+  function openM(m){
+    mode='m'; cur=m;
+    mtitle.textContent=m; msub.textContent=YEAR+'年　活動 '+data[m].items.length+'件';
+    mbody.innerHTML='';
+    Array.prototype.forEach.call(data[m].items, function(it){ mbody.appendChild(card(it)); });
+    mbody.scrollTop=0;
+    var i=order.indexOf(m);
+    bPrev.disabled=(i<=0); bNext.disabled=(i>=order.length-1);
+    bPrev.setAttribute('aria-label','前の月'); bNext.setAttribute('aria-label','次の月');
+    show();
+  }
+  function openK(k){
+    mode='k'; cur=k;
+    mtitle.textContent=KPI[k].t; msub.textContent=YEAR+'年　全'+kcount[k]+'件';
+    mbody.innerHTML='<p class="mdl-note">'+KPI[k].n+'</p>';
+    kitems[k].slice().reverse().forEach(function(o){ mbody.appendChild(card(o.el, o.m)); });
+    mbody.scrollTop=0;
+    var i=KPIS.indexOf(k);
+    bPrev.disabled=(i<=0); bNext.disabled=(i>=KPIS.length-1);
+    bPrev.setAttribute('aria-label','前のまとめ'); bNext.setAttribute('aria-label','次のまとめ');
+    show();
+  }
   function hideM(){
-    mdl.classList.remove('open');
-    document.body.style.overflow='';
-    if(lastFocus && lastFocus.focus) lastFocus.focus();
-    cur=null;
+    mdl.classList.remove('open'); document.body.style.overflow='';
+    if(last && last.focus) last.focus();
   }
-  function stepM(n){
-    if(!cur) return;
-    var i=order.indexOf(cur)+n;
-    if(i>=0 && i<order.length) openM(order[i]);
+  function step(n){
+    if(mode==='m'){ var i=order.indexOf(cur)+n; if(i>=0&&i<order.length) openM(order[i]); }
+    else { var j=KPIS.indexOf(cur)+n; if(j>=0&&j<KPIS.length) openK(KPIS[j]); }
   }
+  Array.prototype.forEach.call(document.querySelectorAll('.act-band .kpi-btn'), function(b){
+    b.addEventListener('click', function(){ last=b; openK(b.getAttribute('data-kpi')); });
+  });
+  build();
 
-  bClose.addEventListener('click',hideM);
-  bPrev.addEventListener('click',function(){stepM(-1);});
-  bNext.addEventListener('click',function(){stepM(1);});
-  mdl.addEventListener('click',function(e){ if(e.target===mdl) hideM(); });
-  document.addEventListener('keydown',function(e){
+  bClose.addEventListener('click', hideM);
+  bPrev.addEventListener('click', function(){ step(-1); });
+  bNext.addEventListener('click', function(){ step(1); });
+  mdl.addEventListener('click', function(e){ if(e.target===mdl) hideM(); });
+  document.addEventListener('keydown', function(e){
     if(!mdl.classList.contains('open')) return;
     if(e.key==='Escape') hideM();
-    else if(e.key==='ArrowLeft') stepM(-1);
-    else if(e.key==='ArrowRight') stepM(1);
+    else if(e.key==='ArrowLeft') step(-1);
+    else if(e.key==='ArrowRight') step(1);
   });
 })();
 </script>
