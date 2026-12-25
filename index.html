@@ -148,6 +148,9 @@ section{padding:clamp(72px,8.5vw,118px) 0;}
 .role{display:grid;grid-template-columns:9em minmax(0,1fr) auto;gap:6px 18px;align-items:center;padding:21px 2px;border-top:1px solid rgba(255,255,255,.22);}
 .role:first-child{border-top:4px solid #7fc0a3;}
 .role .t{font-size:21px;font-weight:700;line-height:1.4;} .role .d{color:#d9e6df;}
+.roles .rg{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin:34px 0 0;padding:0 2px 12px;border-bottom:4px solid #7fc0a3;font-size:19px;font-weight:700;color:#c5e6d6;}
+.roles .rg:first-child{margin-top:0;} .roles .rg span{font-size:15px;font-weight:400;color:#d9e6df;} .rg + .role{border-top:0;}
+.roles .rnote{border-top:1px solid rgba(255,255,255,.22);margin:0;padding:18px 2px 0;font-size:15px;color:#d9e6df;}
 .role .rot{font-size:14px;font-weight:700;border:1px solid #7fc0a3;color:#c5e6d6;border-radius:6px;padding:3px 10px;line-height:1.5;}
 
 /* ---- 沿革 ---- */
@@ -533,16 +536,21 @@ footer{background:var(--night);color:#cfe0d7;padding:52px 0 60px;} footer .f-log
   <div class="wrap split">
     <div class="side">
       <h2>自主管理という選択</h2>
-      <p>自主管理＝住民が全部やる、ではありません。清掃・設備点検・植栽・緊急対応などは各専門業者へ<strong>分離発注</strong>し、会計は顧問税理士、組合運営は選任された理事が担います。それぞれのプロが役割を持つことで、品質を保ちながらコストを最適化します。</p>
+      <p>自主管理＝住民が全部やる、ではありません。清掃・設備点検・植栽・緊急対応などは各専門業者へ<strong>分離発注</strong>し、会計の実務は顧問税理士、組合運営は選任された理事が担います。それぞれのプロが役割を持つことで、品質を保ちながらコストを最適化します。</p>
       <p>仲介マージンを省いて費用を最適化しつつ、会計は顧問税理士と連携して<strong>透明性を確保</strong>。緊急トラブルは理事が窓口となり、必要に応じて契約業者が<strong>迅速に対応</strong>します。</p>
       <p>管理会社という緩衝材がなくなる分、課題には正面から向き合います。リスクを自分ごととして捉えるからこそ、先送りせず先手を打てる。住民自身が<strong>オーナーシップ</strong>を持って、マンションの未来を守ります。</p>
     </div>
     <div class="roles">
-      <div class="role"><div class="t">理事長</div><div class="d">組合運営の統括</div><div class="rot">輪番制</div></div>
-      <div class="role"><div class="t">副理事長</div><div class="d">運営の補佐</div><div class="rot">輪番制</div></div>
-      <div class="role"><div class="t">会計</div><div class="d">顧問税理士と連携</div></div>
-      <div class="role"><div class="t">監事</div><div class="d">会計・業務の監査</div><div class="rot">輪番制</div></div>
+      <h3 class="rg">理事<span>組合員から選出</span></h3>
+      <div class="role"><div class="t">理事長</div><div class="d">組合運営の統括</div></div>
+      <div class="role"><div class="t">副理事長</div><div class="d">運営の補佐</div></div>
+      <div class="role"><div class="t">会計理事</div><div class="d">会計の管理</div></div>
+      <h3 class="rg">監事<span>組合員または外部の専門家から選出</span></h3>
+      <div class="role"><div class="t">監事</div><div class="d">会計・業務の監査</div></div>
+      <h3 class="rg">委託先<span>専門家・業者に依頼</span></h3>
+      <div class="role"><div class="t">顧問税理士</div><div class="d">会計の実務</div></div>
       <div class="role"><div class="t">各専門業者</div><div class="d">清掃・設備・植栽 等</div></div>
+      <p class="rnote">理事と監事は、規約に基づき総会で選任します。監事は、税理士やマンション管理士などの外部の専門家に依頼することもできます。</p>
     </div>
   </div>
 </section>
@@ -1147,7 +1155,7 @@ footer{background:var(--night);color:#cfe0d7;padding:52px 0 60px;} footer .f-log
         <dl>
           <div><dt>管理組合</dt><dd>エスト北塚口管理組合</dd></div>
           <div><dt>役員数</dt><dd>理事2名・監事1名</dd></div>
-          <div><dt>役員の選任</dt><dd>規約に基づき選任（外部専門家の就任も可）</dd></div>
+          <div><dt>役員の選任</dt><dd>規約に基づき総会で選任（理事長・副理事長・会計理事は組合員から。外部専門家の就任も可）</dd></div>
           <div><dt>通常総会</dt><dd>3月開催</dd></div>
           <div><dt>決算月</dt><dd>11月</dd></div>
           <div><dt>理事会</dt><dd>年4回程度</dd></div>
