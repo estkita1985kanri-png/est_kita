@@ -225,6 +225,14 @@ section{padding:clamp(72px,8.5vw,118px) 0;}
 .pg-arrow{position:absolute;top:38%;transform:translateY(-50%);z-index:5;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;background:#fff;color:var(--roof-deep);font-size:30px;line-height:1;box-shadow:0 4px 18px rgba(0,0,0,.28);padding-bottom:4px;}
 .pg-arrow.prev{left:-14px;} .pg-arrow.next{right:-14px;} .pg-arrow[disabled]{display:none;} @media(hover:none){.pg-arrow{display:none;}}
 .pg-hint{font-size:15px;color:var(--muted);}
+.pg-season{display:flex;align-items:center;gap:14px;margin:38px 0 14px;}
+.pg-season:first-of-type{margin-top:4px;}
+.pg-season b{font-size:18px;font-weight:700;color:var(--roof-deep);letter-spacing:.08em;}
+.pg-season i{font-style:normal;font-size:15px;color:var(--muted);}
+.pg-season::after{content:"";flex:1;height:1px;background:var(--line);}
+.pg-season.aki b{color:var(--brick);}
+.park-gallery + .pg-season{margin-top:30px;}
+
 .hazard{margin-top:56px;border-left:6px solid var(--brick);padding:6px 0 6px 26px;} .hazard h3{font-size:22px;margin-bottom:6px;}
 .hazard small{display:block;font-size:15px;color:var(--muted);} .hazard a{display:inline-block;margin:12px 26px 0 0;font-weight:700;color:var(--roof-deep);text-decoration:underline;text-underline-offset:5px;}
 .lb{position:fixed;inset:0;z-index:200;background:rgba(12,24,18,.94);display:none;align-items:center;justify-content:center;} .lb.open{display:flex;}
@@ -1108,18 +1116,31 @@ footer{background:var(--night);color:#cfe0d7;padding:52px 0 60px;} footer .f-log
     <div class="live"><div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="32" height="32"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div><h3>教育環境</h3><p>小学校まで徒歩2〜3分、中学校も徒歩10分圏内。お子さまのいるご家庭にも安心の距離です。</p></div><div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="32" height="32"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div><h3>毎日の買い物</h3><p>エントランスのすぐ前（万代第2駐車場前）にスーパー「万代」。徒歩約1分で日々の買い物が完結します。</p></div><div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="32" height="32"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M2 9h20"/><circle cx="7" cy="20" r="2"/><circle cx="17" cy="20" r="2"/></svg></div><h3>交通アクセス</h3><p>最寄り駅まで徒歩25〜30分。一方、<strong>バス停は徒歩約1分</strong>で、JR福知山線「猪名寺」駅／阪急神戸線「塚口」駅行きのバスがそれぞれ約15分。<strong>神戸・大阪どちらにもアクセスしやすい</strong>環境です。</p></div><div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="32" height="32"><rect x="2" y="8" width="20" height="11" rx="2"/><path d="M5 8l2.5-5h9l2.5 5"/><circle cx="7" cy="21" r="2"/><circle cx="17" cy="21" r="2"/></svg></div><h3>駐車・カーシェア</h3><p>周辺に月極駐車場あり。徒歩2〜3分にはタイムズカーシェアの複数ステーションも。<strong>車を持つ／持たない、それぞれの暮らし方</strong>に対応できる環境です。</p></div><div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="32" height="32"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div><h3>医療・健康</h3><p>内科・歯科などのクリニックやドラッグストアが<strong>徒歩圏内に充実</strong>。日常的な健康管理に困りません。また、<strong>市立伊丹病院が現在建て替え中</strong>で、完成後は地域の中核病院としてさらに機能が充実する予定です。</p></div></div>
     <div class="park-block">
       <div class="park-head"><h2>歩いて行ける、緑の公園「笹原公園」</h2><p>平日・週末を問わず家族連れや子どもたちでにぎわう、徒歩圏の憩いの場。四季折々の表情をどうぞ。</p></div>
+          <div class="pg-season"><b>春から初夏</b></div>
           <div class="park-gallery">
-            <button class="pg-arrow prev" id="pgPrev" type="button" aria-label="前の写真へ">‹</button>
-            <div class="park-snaps" id="parkSnaps">
-              <div class="snap gi"><img src="assets/park.jpg" data-cap="笹原公園 ― 緑の小径" alt="笹原公園 緑の小径"><span class="snap-cap">緑の小径</span></div>
-              <div class="snap gi"><img src="assets/park2.jpg" data-cap="笹原公園 ― 木洩れ日の新緑" alt="笹原公園 新緑"><span class="snap-cap">木洩れ日の新緑</span></div>
-              <div class="snap gi"><img src="assets/park3.jpg" data-cap="笹原公園 ― 新緑と小橋" alt="笹原公園 新緑と小橋"><span class="snap-cap">新緑と小橋</span></div>
-              <div class="snap gi"><img src="assets/park4.jpg" data-cap="笹原公園 ― 木々に囲まれたせせらぎ" alt="笹原公園 木々に囲まれたせせらぎ"><span class="snap-cap">木々に囲まれたせせらぎ</span></div>
-              <div class="snap gi"><img src="assets/park5.jpg" data-cap="笹原公園 ― 健康遊具" alt="笹原公園 健康遊具"><span class="snap-cap">健康遊具</span></div>
-              <div class="snap gi"><img src="assets/park6.jpg" data-cap="笹原公園 ― 季節の花壇" alt="笹原公園 季節の花壇"><span class="snap-cap">季節の花壇</span></div>
-              <div class="snap gi"><img src="assets/park7.jpg" data-cap="笹原公園 ― 子どもの遊び場" alt="笹原公園 子どもの遊び場"><span class="snap-cap">子どもの遊び場</span></div>
+            <button class="pg-arrow prev" type="button" aria-label="前の写真へ">‹</button>
+            <div class="park-snaps">
+              <div class="snap gi"><img src="assets/park.jpg" data-cap="笹原公園 ― 緑の小径" alt="笹原公園 緑の小径" loading="lazy" decoding="async"><span class="snap-cap">緑の小径</span></div>
+              <div class="snap gi"><img src="assets/park2.jpg" data-cap="笹原公園 ― 木洩れ日の新緑" alt="笹原公園 新緑" loading="lazy" decoding="async"><span class="snap-cap">木洩れ日の新緑</span></div>
+              <div class="snap gi"><img src="assets/park3.jpg" data-cap="笹原公園 ― 新緑と小橋" alt="笹原公園 新緑と小橋" loading="lazy" decoding="async"><span class="snap-cap">新緑と小橋</span></div>
+              <div class="snap gi"><img src="assets/park4.jpg" data-cap="笹原公園 ― 木々に囲まれたせせらぎ" alt="笹原公園 木々に囲まれたせせらぎ" loading="lazy" decoding="async"><span class="snap-cap">木々に囲まれたせせらぎ</span></div>
+              <div class="snap gi"><img src="assets/park5.jpg" data-cap="笹原公園 ― 健康遊具" alt="笹原公園 健康遊具" loading="lazy" decoding="async"><span class="snap-cap">健康遊具</span></div>
+              <div class="snap gi"><img src="assets/park6.jpg" data-cap="笹原公園 ― 季節の花壇" alt="笹原公園 季節の花壇" loading="lazy" decoding="async"><span class="snap-cap">季節の花壇</span></div>
+              <div class="snap gi"><img src="assets/park7.jpg" data-cap="笹原公園 ― 子どもの遊び場" alt="笹原公園 子どもの遊び場" loading="lazy" decoding="async"><span class="snap-cap">子どもの遊び場</span></div>
             </div>
-            <button class="pg-arrow next" id="pgNext" type="button" aria-label="次の写真へ">›</button>
+            <button class="pg-arrow next" type="button" aria-label="次の写真へ">›</button>
+          </div>
+          <div class="pg-season aki"><b>秋</b><i>11月下旬</i></div>
+          <div class="park-gallery">
+            <button class="pg-arrow prev" type="button" aria-label="前の写真へ">&lsaquo;</button>
+            <div class="park-snaps">
+              <div class="snap gi"><img src="assets/park9.jpg" data-cap="笹原公園 ― 秋のイチョウと紅葉（11月下旬）" alt="笹原公園 秋のイチョウと紅葉" loading="lazy" decoding="async"><span class="snap-cap">秋のイチョウと紅葉</span></div>
+              <div class="snap gi"><img src="assets/park10.jpg" data-cap="笹原公園 ― 黄に染まるイチョウ（11月下旬）" alt="笹原公園 黄葉したイチョウ" loading="lazy" decoding="async"><span class="snap-cap">黄に染まるイチョウ</span></div>
+              <div class="snap gi"><img src="assets/park8.jpg" data-cap="笹原公園 ― 赤く色づいた木（11月下旬）" alt="笹原公園 赤く紅葉した木" loading="lazy" decoding="async"><span class="snap-cap">赤く色づいた木</span></div>
+              <div class="snap gi"><img src="assets/park12.jpg" data-cap="笹原公園 ― イチョウの落ち葉（11月下旬）" alt="笹原公園 地面を覆うイチョウの落ち葉" loading="lazy" decoding="async"><span class="snap-cap">イチョウの落ち葉</span></div>
+              <div class="snap gi"><img src="assets/park11.jpg" data-cap="笹原公園 ― 晩秋も緑の残る小径（11月下旬）" alt="笹原公園 落ち葉の散る小径" loading="lazy" decoding="async"><span class="snap-cap">晩秋も緑の残る小径</span></div>
+            </div>
+            <button class="pg-arrow next" type="button" aria-label="次の写真へ">&rsaquo;</button>
           </div>
 
       <p class="pg-hint">写真を押すと大きく見られます。横に動かすと、ほかの写真も出てきます。</p>
@@ -1438,9 +1459,8 @@ footer{background:var(--night);color:#cfe0d7;padding:52px 0 60px;} footer .f-log
   })();
   // 公園ギャラリー ライトボックス（サムネイルから自動構築。画像追加は .gi を足すだけ）
   (function(){
-    var strip=document.querySelector('#parkSnaps');
-    if(!strip) return;
-    var thumbs=[].slice.call(strip.querySelectorAll('.gi'));
+    var thumbs=[].slice.call(document.querySelectorAll('.park-snaps .gi'));
+    if(!thumbs.length) return;
     var data=thumbs.map(function(t){ var im=t.querySelector('img'); return {src:im.getAttribute('src'), cap:im.getAttribute('data-cap')||''}; });
     var lb=document.getElementById('lb'), lbimg=document.getElementById('lbimg'), lbcap=document.getElementById('lbcap');
     var i=0;
@@ -1456,18 +1476,20 @@ footer{background:var(--night);color:#cfe0d7;padding:52px 0 60px;} footer .f-log
     document.addEventListener('keydown', function(e){ if(!lb.classList.contains('open')) return; if(e.key==='Escape') close(); else if(e.key==='ArrowLeft') step(-1); else if(e.key==='ArrowRight') step(1); });
   })();
 
-  // 公園ギャラリー 横スクロール矢印（PC）
+  // 公園ギャラリー 横スクロール矢印（PC）※帯が増えてもそれぞれに付く
   (function(){
-    var strip=document.getElementById('parkSnaps');
-    var prev=document.getElementById('pgPrev'), next=document.getElementById('pgNext');
-    if(!strip||!prev||!next) return;
-    function amount(){ var c=strip.querySelector('.snap'); return c ? c.offsetWidth+20 : 260; }
-    function upd(){ prev.disabled = strip.scrollLeft<=2; next.disabled = strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-2; }
-    prev.addEventListener('click', function(){ strip.scrollBy({left:-amount(), behavior:'smooth'}); });
-    next.addEventListener('click', function(){ strip.scrollBy({left:amount(), behavior:'smooth'}); });
-    strip.addEventListener('scroll', upd, {passive:true});
-    window.addEventListener('resize', upd);
-    upd();
+    [].slice.call(document.querySelectorAll('.park-gallery')).forEach(function(g){
+      var strip=g.querySelector('.park-snaps');
+      var prev=g.querySelector('.pg-arrow.prev'), next=g.querySelector('.pg-arrow.next');
+      if(!strip||!prev||!next) return;
+      function amount(){ var c=strip.querySelector('.snap'); return c ? c.offsetWidth+20 : 260; }
+      function upd(){ prev.disabled = strip.scrollLeft<=2; next.disabled = strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-2; }
+      prev.addEventListener('click', function(){ strip.scrollBy({left:-amount(), behavior:'smooth'}); });
+      next.addEventListener('click', function(){ strip.scrollBy({left:amount(), behavior:'smooth'}); });
+      strip.addEventListener('scroll', upd, {passive:true});
+      window.addEventListener('resize', upd);
+      upd();
+    });
   })();
 
 
